@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.venv/
+venv/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+.terraform.lock.hcl
+
+# Databricks
+.databricks/
+*.whl
+
+# Secrets — NEVER commit
+.env
+*.env
+kaggle.json
+credentials/
+secrets/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Data files (download in cloud, not local)
+*.csv
+*.xlsx
+*.parquet
+*.json
+!data_products/**/*.yaml
+!data_products/**/*.yml
+
+# Logs
+*.log
+logs/
+
+# Jupyter
+.ipynb_checkpoints/

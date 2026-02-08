@@ -1,0 +1,46 @@
+domain: sales
+name: Daily Sales Feed
+version: "1.0"
+owner: sales-engineering
+description: >
+  Cleaned and enriched sales transactions from the Online Retail II dataset.
+  Star schema with fact_sales joined to dim_time, dim_product, dim_geography.
+
+source:
+  dataset: "Online Retail II (UCI)"
+  origin: "https://www.kaggle.com/datasets/mashlyn/online-retail-ii-uci"
+  rows: 1060000
+  date_range: "2009-12-01 to 2011-12-09"
+
+tables:
+  - name: retail_sales.gold.fact_sales
+    type: fact
+    grain: one row per invoice line item
+    partitioned_by: invoice_date
+    z_ordered_by: [customer_key, product_key]
+    update_frequency: daily (batch)
+
+  - name: retail_sales.gold.dim_time
+    type: dimension
+    grain: one row per unique date
+    update_frequency: static (generated once)
+
+quality:
+  expectations:
+    - "Invoice IS NOT NULL"
+    - "Description length > 0"
+    - "Quantity > 0 (warn for returns)"
+    - "Price > 0 (warn for adjustments)"
+  sla: "Data available by 06:00 UTC daily"
+  freshness: "< 24 hours"
+
+access:
+  catalog: retail_sales
+  schemas: [bronze, silver, gold]
+  governance: Unity Catalog ABAC
+  pii_columns: [customer_id]
+  pii_policy: "Masked for non-owner roles"
+
+interop:
+  format: Delta Lake + UniForm (Iceberg)
+  external_access: "AWS Athena via Iceberg metadata"

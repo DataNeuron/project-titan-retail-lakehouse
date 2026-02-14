@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git init:*)",
+      "Bash(git checkout:*)",
+      "Bash(gh auth status:*)",
+      "Bash(where:*)",
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$\\(cat <<''EOF''\nPhase 1 Day 1: Initialize repo structure and Kaggle ingestion notebook\n\n- Repo scaffold: notebooks/, terraform/, src/, docs/, data_products/\n- Kaggle dataset download notebook \\(Unity Catalog Volume\\)\n- Data Mesh domain catalog setup notebook \\(3 domains\\)\n- ADRs for workspace and dataset decisions\n- Sales domain data product card \\(YAML\\)\n- CI/CD workflow \\(lint + terraform validate\\)\n\nCo-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>\nEOF\n\\)\")",
+      "Bash(where.exe:*)",
+      "Bash(winget list:*)",
+      "Bash(git -C \"D:\\\\ai_projects\\\\project-titan-retail-lakehouse\" remote -v)"
+    ]
+  }
+}
